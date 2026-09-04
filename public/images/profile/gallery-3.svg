@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="hsl(205 30% 16%)"/>
+    <stop offset="1" stop-color="hsl(235 26% 9%)"/>
+  </linearGradient></defs>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <rect x="51.2" y="50.400000000000006" width="537.6" height="36" rx="4" fill="hsl(205 30% 30%)" opacity="0.55"/>
+  <rect x="51.2" y="115.2" width="243.2" height="79.2" rx="4" fill="hsl(205 35% 38%)" opacity="0.5"/>
+  <rect x="320" y="115.2" width="268.8" height="79.2" rx="4" fill="hsl(245 35% 34%)" opacity="0.45"/>
+  <rect x="51.2" y="208.79999999999998" width="537.6" height="50.400000000000006" rx="4" fill="hsl(205 25% 26%)" opacity="0.45"/>
+  <text x="50%" y="90%" fill="hsl(205 22% 84%)" font-family="Georgia, serif" font-size="33" font-weight="700" text-anchor="middle">Atlas Analytics</text>
+</svg>

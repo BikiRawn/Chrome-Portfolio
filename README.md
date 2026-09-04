@@ -1,0 +1,127 @@
+# Knowledge Profile Portfolio
+
+> Ships with a fictional demo persona (**Ethan Carter**, a software engineer in
+> Austin, TX). All names, projects, employers, and links are invented. Replace
+> them with real content in `src/data/portfolio.ts` (the homepage) and
+> `src/lib/site.ts` (site-wide metadata).
+
+A personal portfolio built as a **searchable knowledge profile**: the information
+architecture of a search-engine results page and knowledge panel, rebuilt as an
+original, production-quality Next.js application. Not affiliated with any search
+provider — the concept is the inspiration, not the branding.
+
+## Stack
+
+- **Next.js 15** (App Router) + **React 19** + **TypeScript** (strict)
+- **Tailwind CSS** wired to CSS custom-property design tokens
+- Static generation everywhere; near-zero client JS (interaction islands only)
+- `lucide-react` for icons
+
+## Getting started
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run typecheck  # tsc --noEmit
+npm run lint
+```
+
+Set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) for correct canonical URLs,
+sitemap, and Open Graph metadata.
+
+## Deployment
+
+Standard Next.js App Router app — no build-output config needed beyond the
+one environment variable.
+
+**Vercel** (zero-config):
+1. Push this repo to GitHub/GitLab/Bitbucket and import it at
+   [vercel.com/new](https://vercel.com/new), or run `npx vercel` from this
+   directory.
+2. Set `NEXT_PUBLIC_SITE_URL` to the real deployed domain in the project's
+   Environment Variables settings, then redeploy.
+
+**Netlify:**
+1. Import the repo at [app.netlify.com](https://app.netlify.com/start) — it
+   auto-detects Next.js via the Next Runtime plugin. `netlify.toml` in this
+   repo pins the build command/Node version explicitly.
+2. Set `NEXT_PUBLIC_SITE_URL` under Site settings → Environment variables.
+
+**Any other Node host:** `npm run build` then `npm run start` (reads `PORT`
+from the environment; defaults to 3000). No server-only secrets are used —
+`NEXT_PUBLIC_SITE_URL` is the only variable that affects output, and it's
+optional (falls back to a placeholder domain in `src/lib/site.ts` if unset).
+
+Before going live: swap the placeholder art (`public/images/**`, see
+[Placeholders to replace](#placeholders-to-replace) below) and confirm
+`npm run build` is clean — Next fails the build on any TypeScript or ESLint
+error, so a successful local build is a reliable predictor of a successful
+deploy.
+
+## Project structure
+
+```
+src/
+├── app/                    # routes, layout, metadata, sitemap, robots, OG image
+│   ├── page.tsx            # the knowledge profile (all sections, anchored)
+│   ├── projects/           # /projects and /projects/[slug]
+│   ├── mono/          # the venture page (loosely typed, built to evolve)
+│   ├── resume/  contact/  search/
+├── components/
+│   ├── layout/  search/  profile/  about/  projects/
+│   ├── experience/  skills/  achievements/  faq/  social/  explore/
+│   └── ui/                 # primitives: Card, Badge, Button, Section, ScrollRow, Accordion…
+├── data/                   # all content lives here — one file per entity type
+├── lib/                    # content access, search index, SEO builders, utils
+└── types/content.ts        # the content domain model
+```
+
+## Editing content
+
+All content is typed data in `src/data/*`. Components never hard-code copy —
+they receive it as props via `src/lib/content.ts`.
+
+- **Add a project:** append an entry to `src/data/projects.ts`. It appears in the
+  carousel (if `featured`), the `/projects` grid, search, and gets its own
+  `/projects/<slug>` page and JSON-LD automatically.
+- **Add a role / skill / achievement / FAQ / link:** edit the matching file in
+  `src/data/`.
+- **mono:** `src/data/explore.ts` → `venture`.
+
+If content later moves to MDX or a CMS, `src/lib/content.ts` is the only layer
+that changes.
+
+## Design system
+
+Tokens are defined once in `src/app/globals.css` (`:root` + light/dark
+overrides) and mapped to Tailwind names in `tailwind.config.ts`. Change a token
+to re-theme the whole app. Theme toggle cycles system → light → dark and is
+set before paint to avoid flashing.
+
+## Search
+
+`src/lib/search.ts` builds an in-memory index from local content.
+
+- **Now:** header search filters sections + entities, jumps to the anchor, and
+  briefly highlights it. `⌘K` / `/` focuses it.
+- **Later:** `/search?q=` renders SERP-style results from the same index; swap
+  `queryIndex` for a real search service without touching callers.
+
+## SEO
+
+- Per-route `generateMetadata` via `src/lib/seo.ts` (title template, canonical,
+  OG, Twitter).
+- JSON-LD: `Person` + `WebSite` (with `SearchAction`) site-wide, `FAQPage` on
+  the homepage, `Organization` on `/mono`, `SoftwareSourceCode` per project.
+- `sitemap.ts`, `robots.ts`, dynamic `opengraph-image.tsx`.
+
+## Placeholders to replace
+
+- `public/images/**` — generated by `scripts/gen-placeholders.mjs`; swap for real
+  art and delete the script. Then remove `images.dangerouslyAllowSVG` from
+  `next.config.ts`.
+- `public/resume/ethan-carter-resume.pdf` — add the real PDF (and rename in `src/app/resume/page.tsx`).
+- Copy in `src/data/*` — placeholder professional content.
+- Social URLs and handles in `src/data/social.ts`.
+```

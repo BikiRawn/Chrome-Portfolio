@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="hsl(158 30% 16%)"/>
+      <stop offset="1" stop-color="hsl(198 28% 10%)"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="960" cy="126" r="176.4" fill="hsl(158 40% 22%)" opacity="0.5"/>
+  <text x="50%" y="50%" fill="hsl(158 20% 70%)" font-family="monospace" font-size="39" text-anchor="middle" dominant-baseline="middle">Ethan Carter — Software Engineer</text>
+</svg>

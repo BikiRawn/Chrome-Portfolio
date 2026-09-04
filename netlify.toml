@@ -1,0 +1,9 @@
+# Netlify auto-detects Next.js (App Router) via the Next Runtime plugin,
+# but pinning the build/publish settings explicitly avoids surprises.
+# Ignored entirely by Vercel and other hosts — safe to keep either way.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
