@@ -5,13 +5,13 @@ import type { Project } from "@/data/portfolio";
 export function ProjectTile({ project }: { project: Project }) {
   return (
     <figure className="w-[100px] shrink-0 snap-start sm:w-[108px]">
-      <div className="relative aspect-[2/3] overflow-hidden rounded-lg bg-[#303134]">
+      <div className="group relative aspect-[2/3] overflow-hidden rounded-lg bg-[#303134]">
         <Image
           src={project.poster}
           alt={`${project.title} preview`}
           fill
           sizes="108px"
-          className="object-cover"
+          className="object-cover transition-transform duration-300 ease-out group-hover:scale-110 cursor-pointer"
         />
       </div>
       <figcaption className="mt-2">
