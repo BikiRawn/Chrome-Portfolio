@@ -18,9 +18,9 @@ export function ProfileGallery() {
           sizes="(max-width: 1024px) 60vw, 320px"
           className="object-cover"
         />
-        <span className="absolute bottom-[10px] left-[10px] rounded bg-black/60 px-1.5 py-0.5 text-[11px] leading-none text-white">
+        {/* <span className="absolute bottom-[10px] left-[10px] rounded bg-black/60 px-1.5 py-0.5 text-[11px] leading-none text-white">
           {gallery.main.label}
-        </span>
+        </span> */}
       </div>
 
       <div className="relative">

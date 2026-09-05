@@ -24,9 +24,9 @@ export const footerLocation = { country: "United States", place: "Austin, Texas"
 // ---------------------------------------------------------------------------
 
 export const gallery = {
-  main: { src: "/images/profile/avatar.svg", alt: "Atlas Analytics product screenshot", label: "Featured project" },
-  top: { src: "/images/profile/gallery-1.svg", alt: "Nova AI product screenshot" },
-  bottom: { src: "/images/profile/gallery-2.svg", alt: "CloudForge product screenshot" },
+  main: { src: "/images/profile/EC_Pic.png", alt: "Portrait of Ethan Carter", label: "Featured project" },
+  top: { src: "/images/profile/EC_Pic2.png", alt: "Nova AI product screenshot" },
+  bottom: { src: "/images/profile/EC_Pic1.png", alt: "CloudForge product screenshot" },
 };
 
 // ---------------------------------------------------------------------------
@@ -36,7 +36,7 @@ export const gallery = {
 export const featuredProject = {
   source: "GitHub",
   author: profile.name,
-  thumbnail: "/images/profile/gallery-3.svg",
+  thumbnail: "/images/profile/GitHub-img.png",
   title: "Atlas Analytics: Building a scalable analytics platform",
   description:
     "built a real-time analytics platform designed for high-volume event processing, dashboards, and automated reporting.",
@@ -60,7 +60,7 @@ export const venture = {
   name: "Northstar Labs",
   description: "Independent technology venture — building developer-focused software products.",
   date: "Active",
-  image: "/images/projects/atlas-analytics.svg",
+  image: "/images/projects/northstarlabs_portrait.jpg",
 };
 
 // ---------------------------------------------------------------------------
@@ -75,12 +75,12 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  { id: "atlas-analytics", title: "Atlas Analytics", year: 2025, poster: "/images/showcase/atlas-analytics.svg" },
-  { id: "nova-ai", title: "Nova AI", year: 2025, poster: "/images/showcase/nova-ai.svg" },
-  { id: "cloudforge", title: "CloudForge", year: 2024, poster: "/images/showcase/cloudforge.svg" },
-  { id: "signal-workspace", title: "Signal Workspace", year: 2024, poster: "/images/showcase/signal-workspace.svg" },
-  { id: "routeflow", title: "RouteFlow", year: 2023, poster: "/images/showcase/routeflow.svg" },
-  { id: "sentinel-monitor", title: "Sentinel Monitor", year: 2023, poster: "/images/showcase/sentinel-monitor.svg" },
+  { id: "atlas-analytics", title: "Atlas Analytics", year: 2025, poster: "/images/showcase/Atlas_Analytics.png" },
+  { id: "nova-ai", title: "Nova AI", year: 2025, poster: "/images/showcase/nova_ai.png" },
+  { id: "cloudforge", title: "CloudForge", year: 2024, poster: "/images/showcase/cloudst.png" },
+  { id: "signal-workspace", title: "Signal Workspace", year: 2024, poster: "/images/showcase/Signal_Workspace.png" },
+  { id: "routeflow", title: "RouteFlow", year: 2023, poster: "/images/showcase/RouteFlow.png" },
+  { id: "sentinel-monitor", title: "Sentinel Monitor", year: 2023, poster: "/images/showcase/Sentinel_Monitor.png" },
 ];
 
 /**
@@ -182,7 +182,7 @@ export const questions: QuestionItem[] = [
     id: "projects",
     question: "What projects has Ethan Carter worked on?",
     answer:
-      "Recent work includes Atlas Analytics, Nova AI, CloudForge, Signal Workspace, RouteFlow, and Sentinel Monitor — spanning analytics, AI tooling, cloud platforms, and monitoring systems.",
+      "Recent work includes Atlas Analytics, Nova AI, CloudForge, Signal Workspace, RouteFlow, and Sentinel Monitor - spanning analytics, AI tooling, cloud platforms, and monitoring systems.",
   },
   {
     id: "work-together",
@@ -218,7 +218,7 @@ export const searchResults: SearchResultItem[] = [
       "Software engineer building open-source tools, scalable web applications, and developer infrastructure...",
     expandedDescription:
       "Software engineer building open-source tools, scalable web applications, and developer infrastructure. Maintains several TypeScript and Next.js libraries, and contributes fixes and features to open-source projects in the React ecosystem.",
-    image: "/images/results/github.svg",
+    image: "/images/results/GitHub_lg.png",
     verified: true,
     expandable: true,
   },
@@ -228,7 +228,7 @@ export const searchResults: SearchResultItem[] = [
     url: "linkedin.com › in › ethancarter",
     title: "Ethan Carter",
     description: "Software Engineer & Product Builder · Austin, Texas",
-    image: "/images/results/linkedin.svg",
+    image: "/images/results/linkedinLogo.png",
     verified: true,
   },
   {
@@ -238,7 +238,7 @@ export const searchResults: SearchResultItem[] = [
     title: "Northstar Labs",
     description:
       "Independent software studio focused on developer tools, cloud systems, and AI-powered products.",
-    image: "/images/results/northstarlabs.svg",
+    image: "/images/results/northstar-landscape.png",
     verified: true,
   },
   {
@@ -247,7 +247,7 @@ export const searchResults: SearchResultItem[] = [
     url: "dev.to › ethancarter",
     title: "Ethan Carter",
     description: "Writing about software architecture, TypeScript, React, cloud engineering, and AI.",
-    image: "/images/results/devto.svg",
+    image: "/images/results/dev-to.png",
     verified: true,
   },
 ];
